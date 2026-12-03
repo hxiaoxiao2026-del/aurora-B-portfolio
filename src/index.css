@@ -1,0 +1,557 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography System: Latin/Numerals in Plus Jakarta Sans + SF Pro Display; CJK in MiSans / HarmonyOS Sans SC / PingFang SC / Noto Sans SC */
+  --font-latin: "Plus Jakarta Sans", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", "SF Pro Display", "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "SF Pro Display", "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* MeltKit Minimalist Obsidian & Frosted Glass Palette */
+  --color-canvas: #0B0B0B;
+  --color-surface: rgba(20, 21, 26, 0.68);
+  --color-surface-elevated: rgba(28, 30, 38, 0.78);
+  --color-ink: #FFFFFF;
+  --color-ink-body: rgba(255, 255, 255, 0.76);
+  --color-ink-secondary: rgba(255, 255, 255, 0.56);
+  --color-ink-muted: #8E929E;
+  --color-hairline: rgba(255, 255, 255, 0.10);
+  --color-accent: #7DD3FC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-body);
+    background-color: var(--color-canvas);
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7DD3FC;
+    outline-offset: 2px;
+  }
+}
+
+/* Tabular Numerals & Refined Latin/Number Micro-Typography */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+}
+
+.latin-meta {
+  font-family: var(--font-latin);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* MeltKit-Signature Live Flowing Iridescent Headline Fill (Clean Pastel Spectrum, Never Muddy) */
+.melt-headline-gradient {
+  background-image: linear-gradient(
+    110deg,
+    #FFFFFF 0%,
+    #E0F2FE 22%,
+    #BFDBFE 42%,
+    #DDD6FE 62%,
+    #F5D0FE 80%,
+    #FEF3C7 100%
+  );
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: melt-text-flow 12s ease-in-out infinite alternate;
+}
+
+/* Focal Core Claim Gradient Text */
+.melt-claim-gradient {
+  background-image: linear-gradient(
+    102deg,
+    #FFFFFF 0%,
+    #F5F3FF 48%,
+    #DDD6FE 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================================
+   MeltKit-Inspired Real-Time Silk Ribbon & Liquid Marble Fluid Surfaces
+   Paired with sculpted folder-tab arcs, specular hairlines & frosted glass.
+   ========================================================================= */
+.melt-fluid-surface {
+  isolation: isolate;
+  background-color: var(--fluid-base, #0C1322);
+  background-image: var(--fluid-backdrop);
+}
+
+/* Slow Diagonal Optical Satin Sheen Sweeping Across Silk & Marble Backplates */
+.melt-silk-sheen {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.14) 44%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.10) 56%,
+    transparent 74%
+  );
+  mix-blend-mode: soft-light;
+  will-change: transform;
+  animation: melt-sheen-drift 16s ease-in-out infinite alternate;
+}
+
+/* Subtle MeltKit Organic Silk Grain */
+.melt-fluid-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Dedicated Frosted Glass Typography Plane Inside Fluid Backplates:
+   Preserves live luminous color bleed while keeping headings & copy razor-legible */
+.melt-frosted-text-pane {
+  background: linear-gradient(
+    152deg,
+    rgba(10, 12, 20, 0.48) 0%,
+    rgba(10, 12, 20, 0.38) 50%,
+    rgba(10, 12, 20, 0.56) 100%
+  );
+  backdrop-filter: blur(24px) saturate(1.9);
+  -webkit-backdrop-filter: blur(24px) saturate(1.9);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px -18px rgba(0, 0, 0, 0.62);
+}
+
+/* Hero Showcase Frame Fallback: Luminous Pearl Sky -> Periwinkle -> Soft Orchid */
+.melt-fluid-hero {
+  --fluid-base: #131B2E;
+  --fluid-backdrop: linear-gradient(125deg, #38BDF8 0%, #818CF8 50%, #F0ABFC 100%);
+}
+
+/* Section 01 · 核心战役 (Glacier Silk Wave) */
+.melt-fluid-azure {
+  --fluid-base: #0B192C;
+  --fluid-backdrop: linear-gradient(125deg, #0EA5E9 0%, #38BDF8 48%, #67E8F9 100%);
+}
+
+/* Section 02 · 三端转译 (Prism Liquid Marble) */
+.melt-fluid-iris {
+  --fluid-base: #141028;
+  --fluid-backdrop: linear-gradient(125deg, #6366F1 0%, #A855F7 54%, #E879F9 100%);
+}
+
+/* Section 03 · 职业履历 (Aurora Jade Silk) */
+.melt-fluid-mint {
+  --fluid-base: #081E20;
+  --fluid-backdrop: linear-gradient(125deg, #14B8A6 0%, #2DD4BF 50%, #38BDF8 100%);
+}
+
+/* Section 04 · 操盘体系 (Rose Quartz Marble — Crystal Clear Warm Rose, Zero Muddy Brown) */
+.melt-fluid-peach {
+  --fluid-base: #210F1B;
+  --fluid-backdrop: linear-gradient(125deg, #EC4899 0%, #FB7185 52%, #F9A8D4 100%);
+}
+
+/* Footer Closing Band: MeltKit Radiant Prism Horizon */
+.melt-fluid-footer {
+  --fluid-base: #151226;
+  --fluid-backdrop: linear-gradient(120deg, #60A5FA 0%, #C084FC 52%, #FDA4AF 100%);
+}
+
+/* Frosted Glass Utility Bar (Segmented Tabs, Language Switcher, Floating Pills) */
+.melt-glass-bar {
+  background: rgba(255, 255, 255, 0.065);
+  backdrop-filter: blur(22px) saturate(1.75);
+  -webkit-backdrop-filter: blur(22px) saturate(1.75);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Luminous Metric Gradient Sweep (Crisp White -> Clean Section Accent on Hover) */
+.metric-luminous {
+  display: inline-block;
+  background-image: linear-gradient(
+    96deg,
+    #FFFFFF 0%,
+    #FFFFFF 42%,
+    var(--glass-accent-a, #7DD3FC) 66%,
+    var(--glass-accent-b, #C4B5FD) 100%
+  );
+  background-size: 240% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .metric-luminous,
+.spotlight-card-active .metric-luminous,
+.metric-luminous-active {
+  background-position: 100% 50%;
+}
+
+/* Always-Luminous Accent Text Fill */
+.text-cobalt-gradient {
+  background-image: linear-gradient(
+    96deg,
+    var(--glass-accent-a, #7DD3FC) 0%,
+    var(--glass-accent-b, #A5B4FC) 58%,
+    var(--glass-accent-c, #DDD6FE) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Interactive Key-Phrase Inline Emphasis */
+.key-phrase {
+  color: #E0F2FE;
+  font-weight: 500;
+  background-image: linear-gradient(
+    90deg,
+    rgba(125, 211, 252, 0.85) 0%,
+    rgba(196, 181, 253, 0.85) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  padding-bottom: 1px;
+  transition:
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-size 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .key-phrase,
+.spotlight-card-active .key-phrase,
+.key-phrase:hover {
+  color: #FFFFFF;
+  background-size: 100% 1px;
+}
+
+/* =========================================================================
+   Authentic Minimalist Glassmorphism Cards (backdrop-filter + hairline rim)
+   ========================================================================= */
+.glass-tone-azure {
+  --glass-glow: rgba(56, 189, 248, 0.14);
+  --glass-glow-soft: rgba(125, 211, 252, 0.05);
+  --glass-border-hover: rgba(125, 211, 252, 0.34);
+  --glass-border-active: rgba(125, 211, 252, 0.48);
+  --glass-shadow: rgba(56, 189, 248, 0.22);
+  --glass-accent-a: #7DD3FC;
+  --glass-accent-b: #60A5FA;
+  --glass-accent-c: #A5B4FC;
+}
+
+.glass-tone-iris {
+  --glass-glow: rgba(167, 139, 250, 0.15);
+  --glass-glow-soft: rgba(196, 181, 253, 0.05);
+  --glass-border-hover: rgba(196, 181, 253, 0.34);
+  --glass-border-active: rgba(196, 181, 253, 0.50);
+  --glass-shadow: rgba(167, 139, 250, 0.22);
+  --glass-accent-a: #C4B5FD;
+  --glass-accent-b: #A5B4FC;
+  --glass-accent-c: #F0ABFC;
+}
+
+.glass-tone-mint {
+  --glass-glow: rgba(45, 212, 191, 0.14);
+  --glass-glow-soft: rgba(94, 234, 212, 0.05);
+  --glass-border-hover: rgba(94, 234, 212, 0.34);
+  --glass-border-active: rgba(94, 234, 212, 0.48);
+  --glass-shadow: rgba(45, 212, 191, 0.20);
+  --glass-accent-a: #5EEAD4;
+  --glass-accent-b: #67E8F9;
+  --glass-accent-c: #A7F3D0;
+}
+
+.glass-tone-peach {
+  --glass-glow: rgba(244, 114, 182, 0.15);
+  --glass-glow-soft: rgba(251, 113, 133, 0.05);
+  --glass-border-hover: rgba(253, 164, 175, 0.38);
+  --glass-border-active: rgba(249, 168, 212, 0.52);
+  --glass-shadow: rgba(244, 114, 182, 0.24);
+  --glass-accent-a: #FDA4AF;
+  --glass-accent-b: #F9A8D4;
+  --glass-accent-c: #F0ABFC;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 0%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.052) 0%,
+    rgba(255, 255, 255, 0.022) 100%
+  ), rgba(16, 17, 22, 0.66);
+  backdrop-filter: blur(24px) saturate(1.65);
+  -webkit-backdrop-filter: blur(24px) saturate(1.65);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 12px 32px -20px rgba(0, 0, 0, 0.75);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    400px circle at var(--mx) var(--my),
+    var(--glass-glow, rgba(125, 211, 252, 0.14)),
+    var(--glass-glow-soft, rgba(165, 180, 252, 0.04)) 42%,
+    transparent 72%
+  );
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0.45;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-hover, rgba(125, 211, 252, 0.32));
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 18px 42px -22px var(--glass-shadow, rgba(56, 189, 248, 0.24));
+}
+
+.spotlight-card-interactive:hover::before,
+.spotlight-card-interactive:hover::after {
+  opacity: 1;
+}
+
+.spotlight-card-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  ), rgba(20, 22, 32, 0.76);
+  border-color: var(--glass-border-active, rgba(196, 181, 253, 0.45));
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    0 16px 40px -20px var(--glass-shadow, rgba(167, 139, 250, 0.26));
+}
+
+.spotlight-card-active::after {
+  opacity: 1;
+}
+
+.spotlight-card-active:hover {
+  transform: translateY(-1px);
+}
+
+/* Luminous Dark-Glass Tactile Skill Tag Buttons (Experience Section) */
+.exp-skill-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding-inline: 13px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  backdrop-filter: blur(16px) saturate(1.7);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  border: 1px solid var(--chip-border, rgba(94, 234, 212, 0.26));
+  background: var(--chip-bg, linear-gradient(180deg, rgba(45, 212, 191, 0.16) 0%, rgba(13, 148, 136, 0.08) 100%));
+  color: var(--chip-ink, #E0F2FE);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 6px 18px -8px var(--chip-glow, rgba(45, 212, 191, 0.42));
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exp-skill-chip:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--chip-border-hover, rgba(94, 234, 212, 0.54));
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 10px 24px -8px var(--chip-glow-hover, rgba(45, 212, 191, 0.65));
+}
+
+.exp-skill-chip-active {
+  transform: translateY(-1px);
+  border-color: var(--chip-border-hover, rgba(94, 234, 212, 0.65));
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    0 0 0 1px var(--chip-border-hover, rgba(94, 234, 212, 0.4)),
+    0 10px 26px -8px var(--chip-glow-hover, rgba(45, 212, 191, 0.72));
+}
+
+.exp-chip-tone-0 {
+  --chip-bg: linear-gradient(180deg, rgba(94, 234, 212, 0.20) 0%, rgba(20, 184, 166, 0.08) 100%);
+  --chip-border: rgba(94, 234, 212, 0.30);
+  --chip-border-hover: rgba(94, 234, 212, 0.65);
+  --chip-ink: #CCFBF1;
+  --chip-glow: rgba(45, 212, 191, 0.46);
+  --chip-glow-hover: rgba(45, 212, 191, 0.74);
+}
+
+.exp-chip-tone-1 {
+  --chip-bg: linear-gradient(180deg, rgba(125, 211, 252, 0.20) 0%, rgba(56, 189, 248, 0.08) 100%);
+  --chip-border: rgba(125, 211, 252, 0.28);
+  --chip-border-hover: rgba(125, 211, 252, 0.62);
+  --chip-ink: #E0F2FE;
+  --chip-glow: rgba(56, 189, 248, 0.44);
+  --chip-glow-hover: rgba(56, 189, 248, 0.72);
+}
+
+.exp-chip-tone-2 {
+  --chip-bg: linear-gradient(180deg, rgba(165, 180, 252, 0.20) 0%, rgba(99, 102, 241, 0.08) 100%);
+  --chip-border: rgba(165, 180, 252, 0.28);
+  --chip-border-hover: rgba(165, 180, 252, 0.62);
+  --chip-ink: #E0E7FF;
+  --chip-glow: rgba(129, 140, 248, 0.46);
+  --chip-glow-hover: rgba(129, 140, 248, 0.74);
+}
+
+.exp-chip-tone-3 {
+  --chip-bg: linear-gradient(180deg, rgba(110, 231, 183, 0.18) 0%, rgba(16, 185, 129, 0.07) 100%);
+  --chip-border: rgba(110, 231, 183, 0.28);
+  --chip-border-hover: rgba(110, 231, 183, 0.60);
+  --chip-ink: #D1FAE5;
+  --chip-glow: rgba(52, 211, 153, 0.42);
+  --chip-glow-hover: rgba(52, 211, 153, 0.68);
+}
+
+.exp-chip-tone-4 {
+  --chip-bg: linear-gradient(180deg, rgba(216, 180, 254, 0.19) 0%, rgba(168, 85, 247, 0.08) 100%);
+  --chip-border: rgba(216, 180, 254, 0.28);
+  --chip-border-hover: rgba(216, 180, 254, 0.62);
+  --chip-ink: #F3E8FF;
+  --chip-glow: rgba(192, 132, 252, 0.44);
+  --chip-glow-hover: rgba(192, 132, 252, 0.72);
+}
+
+.exp-chip-tone-5 {
+  --chip-bg: linear-gradient(180deg, rgba(253, 186, 116, 0.18) 0%, rgba(251, 146, 60, 0.07) 100%);
+  --chip-border: rgba(253, 186, 116, 0.28);
+  --chip-border-hover: rgba(253, 186, 116, 0.60);
+  --chip-ink: #FFEDD5;
+  --chip-glow: rgba(251, 146, 60, 0.40);
+  --chip-glow-hover: rgba(251, 146, 60, 0.68);
+}
+
+/* Smooth GPU-Composited Fluid Keyframes */
+@keyframes melt-text-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes melt-sheen-drift {
+  0% {
+    transform: translate3d(-12%, -6%, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(8%, 4%, 0) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(16%, -4%, 0) rotate(-2deg);
+  }
+}
+
+/* Crisp Compositor-Only State Transition for Interactive Panels & Modals (<= 200ms) */
+@keyframes panel-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panel-enter 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
