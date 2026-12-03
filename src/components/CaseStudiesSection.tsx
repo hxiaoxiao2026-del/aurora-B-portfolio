@@ -118,7 +118,7 @@ export function CaseStudiesSection({ locale, onSelectCase }: CaseStudiesSectionP
                     ? `打开案例封面：${item.title.zh}`
                     : `Open case study visual: ${item.title.en}`
                 }
-                className="relative block w-full text-left overflow-hidden bg-[#04070D] aspect-[16/10] rounded-[14px] border border-white/[0.08] group-hover:border-[#7DD3FC]/30 transition-colors duration-200 flex items-center justify-center"
+                className="relative block w-full text-left overflow-hidden bg-[#04070D] img-shimmer-surface aspect-[16/10] rounded-[14px] border border-white/[0.08] group-hover:border-[#7DD3FC]/30 transition-colors duration-200 flex items-center justify-center"
               >
                 <ResilientImage
                   src={item.image}
@@ -287,7 +287,7 @@ export function CaseStudiesSection({ locale, onSelectCase }: CaseStudiesSectionP
                       rel="noopener noreferrer"
                       className="group p-2.5 rounded-[20px] flex flex-col"
                     >
-                      <div className="relative overflow-hidden aspect-[16/10] rounded-[12px] bg-[#0B0C10] border border-white/[0.06] group-hover:border-[#7DD3FC]/25 transition-colors duration-200 flex items-center justify-center">
+                      <div className="relative overflow-hidden aspect-[16/10] rounded-[12px] bg-[#0B0C10] img-shimmer-surface border border-white/[0.06] group-hover:border-[#7DD3FC]/25 transition-colors duration-200 flex items-center justify-center">
                         <ResilientImage
                           src={link.image}
                           alt={t(link.imageAlt, locale)}

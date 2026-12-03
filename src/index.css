@@ -547,6 +547,33 @@
   animation: panel-enter 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Subtle Dark-Glass Shimmer Skeleton + Smooth Progressive Image Reveal */
+@keyframes img-shimmer-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.img-shimmer-surface {
+  background-image: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.02) 25%,
+    rgba(255, 255, 255, 0.075) 50%,
+    rgba(255, 255, 255, 0.02) 75%
+  );
+  background-size: 220% 100%;
+  animation: img-shimmer-sweep 1.8s ease-in-out infinite;
+}
+
+.resilient-img-fade {
+  transition-property: opacity, transform;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

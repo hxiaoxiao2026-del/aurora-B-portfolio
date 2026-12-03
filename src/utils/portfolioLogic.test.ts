@@ -223,14 +223,14 @@ test('production portfolio data uses 100% authentic local portfolio assets and e
   assert.equal(CASE_STUDIES.length, 6);
   for (const item of CASE_STUDIES) {
     assert.ok(
-      item.image.startsWith('./assets/portfolio/') || item.image.startsWith('./assets/aistudio/'),
-      `Case ${item.id} must use subpath-safe local portfolio image`
+      item.image.startsWith('./assets/portfolio/') && item.image.endsWith('.webp'),
+      `Case ${item.id} must use optimized subpath-safe WebP portfolio image`
     );
     assert.ok(item.exhibits.length >= 3, `Case ${item.id} should include at least 3 real exhibits`);
     for (const ex of item.exhibits) {
       assert.ok(
-        ex.src.startsWith('./assets/portfolio/'),
-        `Exhibit in ${item.id} must use subpath-safe local portfolio asset`
+        ex.src.startsWith('./assets/portfolio/') && ex.src.endsWith('.webp'),
+        `Exhibit in ${item.id} must use optimized subpath-safe WebP portfolio asset`
       );
     }
   }
@@ -238,8 +238,8 @@ test('production portfolio data uses 100% authentic local portfolio assets and e
   assert.ok(ARCHIVE_LINKS.length >= 6);
   for (const link of ARCHIVE_LINKS) {
     assert.ok(
-      link.image.startsWith('./assets/portfolio/') || link.image.startsWith('./assets/aistudio/'),
-      `Archive link ${link.id} must use subpath-safe local portfolio image`
+      link.image.startsWith('./assets/portfolio/') && link.image.endsWith('.webp'),
+      `Archive link ${link.id} must use optimized subpath-safe WebP portfolio image`
     );
   }
   assert.ok(BRAND_ROSTER.length >= 10);

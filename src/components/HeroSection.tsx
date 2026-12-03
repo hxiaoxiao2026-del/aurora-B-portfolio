@@ -64,6 +64,7 @@ export function HeroSection({ locale, onLocaleChange }: HeroSectionProps) {
                 alt={locale === 'zh' ? '黄友情 Aurora 头像' : 'Aurora Huang portrait'}
                 className="w-full h-full object-cover"
                 loading="eager"
+                fetchPriority="high"
               />
             </div>
             <div className="text-left space-y-0.5">
@@ -116,7 +117,7 @@ export function HeroSection({ locale, onLocaleChange }: HeroSectionProps) {
           <FluidColorCard tone="hero" variant="frame">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               {/* Featured Real Portfolio Optical Visual */}
-              <div className="lg:col-span-7 relative min-h-[272px] sm:min-h-[352px] lg:min-h-[430px] bg-[#07080B] overflow-hidden">
+              <div className="lg:col-span-7 relative min-h-[272px] sm:min-h-[352px] lg:min-h-[430px] bg-[#07080B] img-shimmer-surface overflow-hidden">
                 <ResilientImage
                   src={PROFILE.heroVisual}
                   alt={
@@ -126,6 +127,7 @@ export function HeroSection({ locale, onLocaleChange }: HeroSectionProps) {
                   }
                   className="w-full h-full object-cover object-center"
                   loading="eager"
+                  fetchPriority="high"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#08090E]/94 via-[#08090E]/72 to-transparent pt-20 px-6 pb-6 md:px-8 md:pb-8">
                   <p className="text-[11.5px] latin-meta text-[#BAE6FD] mb-2">

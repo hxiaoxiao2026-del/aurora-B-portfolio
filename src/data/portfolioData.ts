@@ -226,7 +226,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       zh: '主导小米及米家 11 款 S 级硬件国内及海外上市：在门铃 4/4Pro 项目中以 1.3 倍单品预算应对双机齐发与提前 1 个月上市；在 BW500 项目中并发 4 款新品中途接盘，果断替换质感未达标供应商保障国内众筹与 Global 海外同步交付。',
       en: 'Directed 11 S-tier Xiaomi & Mijia launches across China and overseas: launched Doorbell 4 & 4 Pro simultaneously on 1.3x prior budget with a 1-month accelerated deadline, and rescued BW500’s domestic + Global synchronized launch during a 4-product crunch by decisively replacing a failing render vendor.',
     },
-    image: './assets/aistudio/image_f0327434.png',
+    image: './assets/portfolio/xiaomi-doorbell-4pro-cover.webp',
     imageAlt: {
       zh: '小米智能门铃 4 Pro 超清双摄智能安防主视觉',
       en: 'Xiaomi Smart Doorbell 4 Pro dual-camera key visual',
@@ -793,7 +793,7 @@ export const ARCHIVE_LINKS: ArchiveDirectoryLink[] = [
       zh: 'A810 / A810 Plus / M800 / X800 / 门铃 4&4Pro / BW500 / 宠物 2 代等完整策划复盘',
       en: 'Full GTM dossiers for A810, M800, X800, Doorbell 4/4 Pro, BW500 & Mijia Pet 2',
     },
-    image: './assets/aistudio/image_1c74a9b4.png',
+    image: './assets/portfolio/archive-launch-catalog.webp',
     imageAlt: {
       zh: '12 款核心硬件产品上市策划目录网格展示图',
       en: '12-model hardware product launch catalog showcase preview',
@@ -839,7 +839,7 @@ export const ARCHIVE_LINKS: ArchiveDirectoryLink[] = [
       zh: '12 款产品双端详情页，含米家宠物饮水机 2 中英双语页、BW400 Pro Global 与 TP07',
       en: '12 mobile + PC pages including bilingual Pet Fountain 2, BW400 Pro Global & TP07',
     },
-    image: './assets/aistudio/image_47af73ae.png',
+    image: './assets/portfolio/archive-detail-pages.webp',
     imageAlt: {
       zh: '产品详情页案例深色移动端与双端实景展示图',
       en: 'Dark-mode mobile and desktop e-commerce product detail pages showcase',

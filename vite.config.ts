@@ -28,6 +28,19 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'prune-unused-aistudio-uploads',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const unusedUploads = path.resolve(__dirname, 'dist/assets/aistudio');
+          if (fs.existsSync(unusedUploads)) {
+            fs.rmSync(unusedUploads, {recursive: true, force: true});
+          }
+        },
+      },
     ],
     resolve: {
       alias: {
